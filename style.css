@@ -274,47 +274,6 @@ h1 {
   background: var(--rose);
 }
 
-.plant {
-  position: absolute;
-  z-index: 3;
-  bottom: 43px;
-  left: 35px;
-  width: 45px;
-  height: 65px;
-}
-
-.plant-pot {
-  position: absolute;
-  bottom: 0;
-  left: 7px;
-  width: 32px;
-  height: 27px;
-  background: var(--rose);
-  border: var(--pixel-border);
-}
-
-.leaf {
-  position: absolute;
-  bottom: 25px;
-  left: 20px;
-  width: 8px;
-  height: 30px;
-  background: var(--sage);
-  border: 2px solid var(--charcoal);
-}
-
-.leaf-one {
-  transform: rotate(-35deg);
-}
-
-.leaf-two {
-  transform: rotate(35deg);
-}
-
-.leaf-three {
-  bottom: 32px;
-}
-
 /* Buttons */
 
 .welcome-actions {
@@ -485,4 +444,16 @@ footer {
   .steps {
     grid-template-columns: 1fr;
   }
+}
+
+button,
+.button {
+  -webkit-tap-highlight-color: transparent;
+  outline: none;
+}
+
+button:focus,
+.button:focus {
+  outline: none;
+  box-shadow: none;
 }
