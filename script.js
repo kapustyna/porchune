@@ -36,8 +36,11 @@ function removeDigit() {
   loginMessage.textContent = "";
 }
 
+// Keypad buttons: respond to taps and mouse clicks.
 keypadButtons.forEach(button => {
-  button.addEventListener("click", () => {
+  button.addEventListener("pointerup", event => {
+    event.preventDefault();
+
     if (button.dataset.key !== undefined) {
       addDigit(button.dataset.key);
     }
@@ -78,8 +81,7 @@ loginForm.addEventListener("submit", event => {
 
 // Forgot code.
 document.getElementById("forgotCode").addEventListener("click", () => {
-  document.getElementById("dialogTitle").textContent =
-    "Locked out?";
+  document.getElementById("dialogTitle").textContent = "Locked out?";
 
   document.getElementById("dialogMessage").textContent =
     "We'll build your account recovery system when we set up Porchune accounts.";
