@@ -1,1 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#F3EFE6">
+  <title>Porchune — There's something waiting for you.</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
 
+  <header class="site-header">
+    <a class="logo" href="#" aria-label="Porchune home">porchune<span>.</span></a>
+    <a class="header-link" href="#how-it-works">How it works</a>
+  </header>
+
+  <main>
+    <section class="welcome">
+      <p class="eyebrow">WELCOME TO PORCHUNE</p>
+
+      <h1>A daily<br>porch fortune.</h1>
+
+      <p class="intro">
+        This is a placeholder.
+        Write a fortune for somebody.
+        Open your mailbox daily to recieve one.
+      </p>
+
+      <div class="house-scene" aria-hidden="true">
+        <div class="sun"></div>
+        <div class="cloud cloud-one"></div>
+        <div class="cloud cloud-two"></div>
+
+        <div class="house">
+          <div class="roof"></div>
+          <div class="chimney"></div>
+          <div class="house-body">
+            <div class="window window-left">
+              <span></span>
+            </div>
+            <div class="window window-right">
+              <span></span>
+            </div>
+            <div class="door">
+              <span class="door-knob"></span>
+            </div>
+            <div class="welcome-mat"></div>
+          </div>
+        </div>
+
+        <div class="plant">
+          <span class="leaf leaf-one"></span>
+          <span class="leaf leaf-two"></span>
+          <span class="leaf leaf-three"></span>
+          <span class="plant-pot"></span>
+        </div>
+
+        <div class="mailbox">
+          <div class="mailbox-post"></div>
+          <div class="mailbox-box">
+            <span></span>
+          </div>
+        </div>
+
+        <div class="ground"></div>
+      </div>
+
+      <div class="welcome-actions">
+        <button class="button button-primary" id="comeInside">
+          Come on in
+        </button>
+        <a class="button button-secondary" href="#how-it-works">
+          How it works
+        </a>
+      </div>
+
+      <p class="little-note">A fortune is just around the corner.</p>
+    </section>
+
+    <section class="how-section" id="how-it-works">
+      <p class="eyebrow">A SIMPLE LITTLE RITUAL</p>
+      <h2>How Porchune works</h2>
+
+      <div class="steps">
+        <article class="step">
+          <span class="step-number">01</span>
+          <h3>Write something</h3>
+          <p>Leave a little fortune for someone you haven't met.</p>
+        </article>
+
+        <article class="step">
+          <span class="step-number">02</span>
+          <h3>Open your mailbox</h3>
+          <p>Choose an envelope and discover a fortune from someone else.</p>
+        </article>
+
+        <article class="step">
+          <span class="step-number">03</span>
+          <h3>Pass on a little kindness</h3>
+          <p>Save your favourite fortunes or send a small thank-you.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Made with a little kindness. © Porchune</p>
+  </footer>
+
+  <dialog id="welcomeDialog" class="welcome-dialog">
+    <button class="close-dialog" id="closeDialog" aria-label="Close">×</button>
+    <p class="eyebrow">WELCOME, NEIGHBOUR</p>
+    <h2>The door is almost ready.</h2>
+    <p>We're still getting the porch ready. Account sign-in will be here soon!</p>
+    <button class="button button-primary" id="gotIt">Got it</button>
+  </dialog>
+
+</body>
+</html>
