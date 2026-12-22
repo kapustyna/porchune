@@ -1,102 +1,166 @@
 
-const codeInput = document.getElementById("porchCode");
-const dots = document.querySelectorAll(".code-dot");
-const keypadButtons = document.querySelectorAll(".key");
-const loginForm = document.getElementById("loginForm");
-const loginMessage = document.getElementById("loginMessage");
+// ------------------------------
+// FIND PAGE ELEMENTS
+// ------------------------------
 
-const noticeDialog = document.getElementById("noticeDialog");
-const signupDialog = document.getElementById("signupDialog");
+const howItWorksButton = document.getElementById("howItWorksButton");
+const returnButton = document.getElementById("returnButton");
+const joinButton = document.getElementById("joinButton");
 
-function updateDisplay() {
-  const code = codeInput.value;
+const howItWorksDialog = document.getElementById("howItWorksDialog");
+const returnDialog = document.getElementById("returnDialog");
+const joinDialog = document.getElementById("joinDialog");
+const signInDialog = document.getElementById("signInDialog");
 
-  dots.forEach((dot, index) => {
-    dot.classList.toggle("filled", index < code.length);
+const keypad = document.getElementById("keypad");
+const pinDots = document.querySelectorAll(".pin-dot");
+const pinMessage = document.getElementById("pinMessage");
+const continueButton = document.getElementById("continueButton");
+const forgotCodeButton = document.getElementById("forgotCodeButton");
+
+
+// ------------------------------
+// PIN CODE
+// ------------------------------
+
+let pinCode = "";
+
+function updatePinDisplay() {
+  pinDots.forEach((dot, index) => {
+    dot.classList.toggle("filled", index < pinCode.length);
   });
+
+  continueButton.disabled = pinCode.length !== 6;
 }
 
 function addDigit(digit) {
-  if (codeInput.value.length < 6) {
-    codeInput.value += digit;
-    updateDisplay();
-    loginMessage.textContent = "";
+  if (pinCode.length >= 6) return;
+
+  pinCode += digit;
+  pinMessage.textContent = "";
+  updatePinDisplay();
+}
+
+function clearPin() {
+  pinCode = "";
+  pinMessage.textContent = "";
+  updatePinDisplay();
+}
+
+function deleteDigit() {
+  pinCode = pinCode.slice(0, -1);
+  pinMessage.textContent = "";
+  updatePinDisplay();
+}
+
+
+// ------------------------------
+// OPEN POPUPS
+// ------------------------------
+
+howItWorksButton.addEventListener("click", () => {
+  howItWorksDialog.showModal();
+});
+
+returnButton.addEventListener("click", () => {
+  clearPin();
+  returnDialog.showModal();
+});
+
+joinButton.addEventListener("click", () => {
+  joinDialog.showModal();
+});
+
+
+// ------------------------------
+// KEYPAD BUTTONS
+// ------------------------------
+
+keypad.addEventListener("click", (event) => {
+  const button = event.target.closest("button");
+
+  if (!button) return;
+
+  if (button.dataset.digit !== undefined) {
+    addDigit(button.dataset.digit);
   }
-}
 
-function clearCode() {
-  codeInput.value = "";
-  updateDisplay();
-  loginMessage.textContent = "";
-}
+  if (button.dataset.action === "clear") {
+    clearPin();
+  }
 
-function removeDigit() {
-  codeInput.value = codeInput.value.slice(0, -1);
-  updateDisplay();
-  loginMessage.textContent = "";
-}
+  if (button.dataset.action === "backspace") {
+    deleteDigit();
+  }
+});
 
-// Keypad buttons: respond to taps and mouse clicks.
-keypadButtons.forEach(button => {
-  button.addEventListener("pointerup", event => {
+
+// ------------------------------
+// PHYSICAL KEYBOARD SUPPORT
+// ------------------------------
+
+returnDialog.addEventListener("keydown", (event) => {
+  if (/^[0-9]$/.test(event.key)) {
     event.preventDefault();
+    addDigit(event.key);
+  }
 
-    if (button.dataset.key !== undefined) {
-      addDigit(button.dataset.key);
-    }
+  if (event.key === "Backspace") {
+    event.preventDefault();
+    deleteDigit();
+  }
 
-    if (button.dataset.action === "clear") {
-      clearCode();
-    }
-
-    if (button.dataset.action === "backspace") {
-      removeDigit();
-    }
-  });
+  if (event.key === "Escape") {
+    clearPin();
+  }
 });
 
-// Allow physical keyboard input too.
-codeInput.addEventListener("input", () => {
-  codeInput.value = codeInput.value.replace(/\D/g, "").slice(0, 6);
-  updateDisplay();
-});
 
-// Handle Enter.
-loginForm.addEventListener("submit", event => {
-  event.preventDefault();
+// ------------------------------
+// CONTINUE BUTTON
+// ------------------------------
 
-  if (codeInput.value.length !== 6) {
-    loginMessage.textContent = "Please enter all six digits.";
+continueButton.addEventListener("click", () => {
+  if (pinCode.length !== 6) {
+    pinMessage.textContent = "Please enter all six digits.";
     return;
   }
 
-  document.getElementById("dialogTitle").textContent =
-    "Your porch is nearly ready!";
-
-  document.getElementById("dialogMessage").textContent =
-    "The account sign-in system isn't connected yet. We'll add that when we set up Supabase.";
-
-  noticeDialog.showModal();
+  returnDialog.close();
+  signInDialog.showModal();
 });
 
-// Forgot code.
-document.getElementById("forgotCode").addEventListener("click", () => {
-  document.getElementById("dialogTitle").textContent = "Locked out?";
 
-  document.getElementById("dialogMessage").textContent =
-    "We'll build your account recovery system when we set up Porchune accounts.";
+// ------------------------------
+// FORGOT CODE
+// ------------------------------
 
-  noticeDialog.showModal();
+forgotCodeButton.addEventListener("click", () => {
+  pinMessage.textContent =
+    "Account recovery will be available when accounts are set up.";
 });
 
-// New neighbour.
-document.getElementById("newNeighbour").addEventListener("click", () => {
-  signupDialog.showModal();
-});
 
-// Close dialogs.
+// ------------------------------
+// CLOSE POPUPS
+// ------------------------------
+
 document.querySelectorAll("[data-close]").forEach(button => {
   button.addEventListener("click", () => {
     button.closest("dialog").close();
   });
 });
+
+
+// Close a popup by clicking its dark backdrop.
+document.querySelectorAll(".popup").forEach(dialog => {
+  dialog.addEventListener("click", (event) => {
+    if (event.target === dialog) {
+      dialog.close();
+    }
+  });
+});
+
+
+// Start with six empty PIN circles.
+updatePinDisplay();
