@@ -1,125 +1,193 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#F3EFE6">
-  <title>Porchune — Welcome home</title>
+  <title>Porchune</title>
   <link rel="stylesheet" href="style.css">
   <script src="script.js" defer></script>
 </head>
+
 <body>
+  <main class="welcome-page">
 
-  <header class="site-header">
-    <a class="logo" href="index.html">porchune<span>.</span></a>
-    <a href="#about" class="about-link">About</a>
-  </header>
+    <header class="site-header">
+      <a class="logo" href="index.html" aria-label="Porchune home">
+        porchune<span>.</span>
+      </a>
+    </header>
 
-  <main class="welcome">
+    <section class="welcome-content" aria-label="Welcome to Porchune">
 
-    <p class="eyebrow">A LITTLE PLACE ON THE INTERNET</p>
+      <!-- Clickable welcome mat -->
+      <button class="welcome-mat" id="howItWorksButton" type="button">
+        <span class="mat-title">WELCOME TO PORCHUNE</span>
+        <span class="mat-subtitle">Your porch with a daily fortune.</span>
+      </button>
 
-    <h1>Welcome to Porchune</h1>
-    <p class="tagline">There's something waiting for you.</p>
+      <!-- Main navigation buttons -->
+      <div class="main-buttons">
 
-    <div class="welcome-mat" aria-label="Welcome mat">
-      <span class="mat-decoration">✦</span>
-      <span class="mat-text">WELCOME</span>
-      <span class="mat-decoration">✦</span>
-    </div>
-
-    <section class="keypad-section">
-
-      <h2>Come on in</h2>
-      <p class="keypad-instruction">Enter your six-digit Porch Code</p>
-
-      <form id="loginForm">
-
-        <div class="code-display" aria-label="Porch Code">
-          <span class="code-dot"></span>
-          <span class="code-dot"></span>
-          <span class="code-dot"></span>
-          <span class="code-dot"></span>
-          <span class="code-dot"></span>
-          <span class="code-dot"></span>
+        <div class="button-option">
+          <button class="main-button" id="returnButton" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M3 10.5 12 3l9 7.5"></path>
+              <path d="M5.5 9.5V21h13V9.5"></path>
+              <path d="M9.5 21v-7h5v7"></path>
+            </svg>
+            <span>Return</span>
+          </button>
+          <p class="button-caption">Return to your account</p>
         </div>
 
-        <input
-          type="text"
-          id="porchCode"
-          inputmode="numeric"
-          maxlength="6"
-          autocomplete="off"
-          aria-label="Six-digit Porch Code"
-          class="hidden-input"
-        >
-
-        <div class="keypad">
-          <button type="button" class="key" data-key="1">1</button>
-          <button type="button" class="key" data-key="2">2</button>
-          <button type="button" class="key" data-key="3">3</button>
-          <button type="button" class="key" data-key="4">4</button>
-          <button type="button" class="key" data-key="5">5</button>
-          <button type="button" class="key" data-key="6">6</button>
-          <button type="button" class="key" data-key="7">7</button>
-          <button type="button" class="key" data-key="8">8</button>
-          <button type="button" class="key" data-key="9">9</button>
-          <button type="button" class="key utility-key" data-action="clear">C</button>
-          <button type="button" class="key" data-key="0">0</button>
-          <button type="button" class="key utility-key" data-action="backspace">⌫</button>
+        <div class="button-option">
+          <button class="main-button" id="joinButton" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="8" cy="15" r="4"></circle>
+              <path d="m11 12 9-9"></path>
+              <path d="m16 7 3 3"></path>
+              <path d="m13 10 3 3"></path>
+            </svg>
+            <span>Join</span>
+          </button>
+          <p class="button-caption">Create an account</p>
         </div>
 
-        <button type="submit" class="enter-button">
-          Enter Porchune →
-        </button>
-
-        <p id="loginMessage" class="message" aria-live="polite"></p>
-
-      </form>
-
-      <div class="account-links">
-        <button type="button" class="text-button" id="forgotCode">
-          Forgot your Porch Code?
-        </button>
-
-        <span class="link-divider">·</span>
-
-        <button type="button" class="text-button" id="newNeighbour">
-          New neighbour? Join us
-        </button>
       </div>
-
     </section>
 
-    <section class="about-section" id="about">
-      <p class="eyebrow">A LITTLE ABOUT US</p>
-      <h2>Fortunes are better when shared.</h2>
-      <p>
-        Write a little something for someone, send it out into
-        the world, and discover a surprise waiting in your mailbox.
-      </p>
-    </section>
+    <footer class="site-footer">
+      <p>A little something from someone.</p>
+    </footer>
 
   </main>
 
-  <footer>
-    Made with a little kindness. © Porchune
-  </footer>
 
-  <dialog id="noticeDialog" class="notice-dialog">
-    <button type="button" class="close-dialog" data-close aria-label="Close">×</button>
-    <p class="eyebrow">PORCHUNE</p>
-    <h2 id="dialogTitle">Welcome, neighbour</h2>
-    <p id="dialogMessage"></p>
-    <button type="button" class="enter-button" data-close>Got it</button>
+  <!-- How Porchune works popup -->
+  <dialog class="popup" id="howItWorksDialog">
+    <div class="popup-content">
+      <button class="close-button" type="button" data-close
+        aria-label="Close">×</button>
+
+      <h2>How Porchune works</h2>
+
+      <p>
+        Porchune is a place to share little fortunes with people you
+        may never meet.
+      </p>
+
+      <p>
+        Write a fortune of your own, then open your mailbox to receive
+        one written by someone else.
+      </p>
+
+      <p>
+        Your fortune might be a kind thought, a funny story, a little
+        prediction or simply something worth sharing.
+      </p>
+
+      <p class="popup-ending">There's something waiting for you.</p>
+
+      <button class="dark-button popup-done" type="button" data-close>
+        Got it
+      </button>
+    </div>
   </dialog>
 
-  <dialog id="signupDialog" class="notice-dialog">
-    <button type="button" class="close-dialog" data-close aria-label="Close">×</button>
-    <p class="eyebrow">A NEW NEIGHBOUR</p>
-    <h2>Make yourself at home.</h2>
-    <p>Account creation is coming soon. We'll be ready to welcome you!</p>
-    <button type="button" class="enter-button" data-close>Sounds lovely</button>
+
+  <!-- Return / PIN lockpad popup -->
+  <dialog class="popup" id="returnDialog">
+    <div class="popup-content lockpad-content">
+      <button class="close-button" type="button" data-close
+        aria-label="Close">×</button>
+
+      <h2>Enter your 6 digit code into the lockpad</h2>
+
+      <div class="pin-dots" id="pinDots" aria-label="Six digit code">
+        <span class="pin-dot"></span>
+        <span class="pin-dot"></span>
+        <span class="pin-dot"></span>
+        <span class="pin-dot"></span>
+        <span class="pin-dot"></span>
+        <span class="pin-dot"></span>
+      </div>
+
+      <p class="pin-error" id="pinMessage" role="status"></p>
+
+      <div class="keypad" id="keypad">
+
+        <button class="key-button" type="button" data-digit="1">1</button>
+        <button class="key-button" type="button" data-digit="2">2</button>
+        <button class="key-button" type="button" data-digit="3">3</button>
+
+        <button class="key-button" type="button" data-digit="4">4</button>
+        <button class="key-button" type="button" data-digit="5">5</button>
+        <button class="key-button" type="button" data-digit="6">6</button>
+
+        <button class="key-button" type="button" data-digit="7">7</button>
+        <button class="key-button" type="button" data-digit="8">8</button>
+        <button class="key-button" type="button" data-digit="9">9</button>
+
+        <button class="key-button key-function" type="button"
+          data-action="clear">C</button>
+        <button class="key-button" type="button" data-digit="0">0</button>
+        <button class="key-button key-function" type="button"
+          data-action="backspace" aria-label="Delete last digit">⌫</button>
+
+      </div>
+
+      <button class="dark-button continue-button" id="continueButton"
+        type="button" disabled>
+        Continue
+      </button>
+
+      <button class="text-button" id="forgotCodeButton" type="button">
+        Forgot your code?
+      </button>
+
+    </div>
+  </dialog>
+
+
+  <!-- Join popup -->
+  <dialog class="popup" id="joinDialog">
+    <div class="popup-content">
+      <button class="close-button" type="button" data-close
+        aria-label="Close">×</button>
+
+      <h2>Join Porchune</h2>
+
+      <p>
+        We're getting your new account ready. Account creation will
+        be available when registration is connected.
+      </p>
+
+      <button class="dark-button popup-done" type="button" data-close>
+        Close
+      </button>
+    </div>
+  </dialog>
+
+
+  <!-- Sign-in placeholder popup -->
+  <dialog class="popup" id="signInDialog">
+    <div class="popup-content">
+      <button class="close-button" type="button" data-close
+        aria-label="Close">×</button>
+
+      <h2>Not quite ready yet</h2>
+
+      <p>
+        Your code has been entered. Account sign-in isn't connected
+        yet. We'll connect it when we set up Supabase.
+      </p>
+
+      <button class="dark-button popup-done" type="button" data-close>
+        Close
+      </button>
+    </div>
   </dialog>
 
 </body>
