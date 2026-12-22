@@ -101,65 +101,94 @@ button:focus-visible {
 -------------------------------- */
 
 .welcome-mat {
-  width: 100%;
-  min-height: 170px;
-  padding: 30px 20px;
-  border: 5px solid var(--burlap-dark);
-  border-radius: 3px;
-  background-color: var(--burlap);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
 
-  /* Subtle woven fabric texture */
+  width: 100%;
+  min-height: 180px;
+  padding: 35px 20px;
+
+  /* Strong charcoal outer border */
+  border: 4px solid var(--charcoal);
+  border-radius: 2px;
+
+  /* Natural burlap colour and woven texture */
+  background-color: #C8B99D;
   background-image:
     repeating-linear-gradient(
       0deg,
-      transparent,
-      transparent 3px,
-      rgba(255,255,255,0.13) 3px,
-      rgba(255,255,255,0.13) 4px
+      rgba(255,255,255,0.13) 0px,
+      rgba(255,255,255,0.13) 1px,
+      transparent 1px,
+      transparent 4px
     ),
     repeating-linear-gradient(
       90deg,
-      transparent,
-      transparent 3px,
-      rgba(75,60,40,0.09) 3px,
-      rgba(75,60,40,0.09) 4px
+      rgba(55,45,30,0.12) 0px,
+      rgba(55,45,30,0.12) 1px,
+      transparent 1px,
+      transparent 4px
     );
 
   color: var(--charcoal);
+
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
   gap: 12px;
   text-align: center;
+
   box-shadow:
-    inset 0 0 0 2px rgba(255,255,255,0.2),
-    0 5px 0 rgba(41,41,41,0.12);
+    inset 0 0 0 3px rgba(255,255,255,0.15),
+    0 5px 0 rgba(41,41,41,0.18);
 
   transition: transform 0.15s ease, box-shadow 0.15s ease;
 }
 
-.welcome-mat:hover {
-  transform: translateY(-2px);
-  box-shadow:
-    inset 0 0 0 2px rgba(255,255,255,0.2),
-    0 7px 0 rgba(41,41,41,0.12);
+/* Inner stitched border */
+.welcome-mat::before {
+  content: "";
+  position: absolute;
+  inset: 9px;
+  border: 1px dashed rgba(41,41,41,0.75);
+  pointer-events: none;
+  z-index: -1;
 }
 
-.welcome-mat:active {
-  transform: translateY(3px);
-  box-shadow: 0 2px 0 rgba(41,41,41,0.12);
+/* Small decorative woven motifs */
+.welcome-mat::after {
+  content: "✦";
+  position: absolute;
+  bottom: 13px;
+  right: 18px;
+  font-size: 13px;
+  color: rgba(41,41,41,0.7);
+  pointer-events: none;
 }
 
 .mat-title {
   font-size: clamp(18px, 4vw, 24px);
   font-weight: 800;
   letter-spacing: 1.5px;
+  position: relative;
 }
 
 .mat-subtitle {
   font-size: 14px;
   letter-spacing: 0.3px;
+  position: relative;
+}
+
+.welcome-mat:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 7px 0 rgba(41,41,41,0.18);
+}
+
+.welcome-mat:active {
+  transform: translateY(3px);
+  box-shadow: 0 2px 0 rgba(41,41,41,0.18);
 }
 
 
