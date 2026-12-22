@@ -2,93 +2,124 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#F3EFE6">
+  <title>Porchune — Welcome home</title>
   <link rel="stylesheet" href="style.css">
   <script src="script.js" defer></script>
 </head>
 <body>
 
-  <main>
-    <section class="welcome">
-      <p class="eyebrow">WELCOME TO PORCHUNE</p>
+  <header class="site-header">
+    <a class="logo" href="index.html">porchune<span>.</span></a>
+    <a href="#about" class="about-link">About</a>
+  </header>
 
-      <p class="intro">
-       A porch for your daily fortune.
-      </p>
+  <main class="welcome">
 
-      <div class="house-scene" aria-hidden="true">
-        <div class="sun"></div>
-        <div class="cloud cloud-one"></div>
-        <div class="cloud cloud-two"></div>
+    <p class="eyebrow">A LITTLE PLACE ON THE INTERNET</p>
 
-        <div class="house">
-          <div class="roof"></div>
-          <div class="chimney"></div>
-          <div class="house-body">
-            <div class="window window-left">
-              <span></span>
-            </div>
-            <div class="window window-right">
-              <span></span>
-            </div>
-            <div class="door">
-              <span class="door-knob"></span>
-            </div>
-            <div class="welcome-mat"></div>
-          </div>
+    <h1>Welcome to Porchune</h1>
+    <p class="tagline">There's something waiting for you.</p>
+
+    <div class="welcome-mat" aria-label="Welcome mat">
+      <span class="mat-decoration">✦</span>
+      <span class="mat-text">WELCOME</span>
+      <span class="mat-decoration">✦</span>
+    </div>
+
+    <section class="keypad-section">
+
+      <h2>Come on in</h2>
+      <p class="keypad-instruction">Enter your six-digit Porch Code</p>
+
+      <form id="loginForm">
+
+        <div class="code-display" aria-label="Porch Code">
+          <span class="code-dot"></span>
+          <span class="code-dot"></span>
+          <span class="code-dot"></span>
+          <span class="code-dot"></span>
+          <span class="code-dot"></span>
+          <span class="code-dot"></span>
         </div>
 
-        <div class="mailbox">
-          <div class="mailbox-post"></div>
-          <div class="mailbox-box">
-            <span></span>
-          </div>
+        <input
+          type="text"
+          id="porchCode"
+          inputmode="numeric"
+          maxlength="6"
+          autocomplete="off"
+          aria-label="Six-digit Porch Code"
+          class="hidden-input"
+        >
+
+        <div class="keypad">
+          <button type="button" class="key" data-key="1">1</button>
+          <button type="button" class="key" data-key="2">2</button>
+          <button type="button" class="key" data-key="3">3</button>
+          <button type="button" class="key" data-key="4">4</button>
+          <button type="button" class="key" data-key="5">5</button>
+          <button type="button" class="key" data-key="6">6</button>
+          <button type="button" class="key" data-key="7">7</button>
+          <button type="button" class="key" data-key="8">8</button>
+          <button type="button" class="key" data-key="9">9</button>
+          <button type="button" class="key utility-key" data-action="clear">C</button>
+          <button type="button" class="key" data-key="0">0</button>
+          <button type="button" class="key utility-key" data-action="backspace">⌫</button>
         </div>
 
-        <div class="ground"></div>
-      </div>
-
-      <div class="welcome-actions">
-        <button class="button button-primary" id="comeInside">
-          Come on in
+        <button type="submit" class="enter-button">
+          Enter Porchune →
         </button>
-        <a class="button button-secondary" href="#how-it-works">
-          How it works
-        </a>
+
+        <p id="loginMessage" class="message" aria-live="polite"></p>
+
+      </form>
+
+      <div class="account-links">
+        <button type="button" class="text-button" id="forgotCode">
+          Forgot your Porch Code?
+        </button>
+
+        <span class="link-divider">·</span>
+
+        <button type="button" class="text-button" id="newNeighbour">
+          New neighbour? Join us
+        </button>
       </div>
 
-    <section class="how-section" id="how-it-works">
-      <h2>How Porchune works</h2>
-
-      <div class="steps">
-        <article class="step">
-          <span class="step-number">01</span>
-          <h3>Write something</h3>
-          <p>Leave a little fortune for someone you haven't met.</p>
-        </article>
-
-        <article class="step">
-          <span class="step-number">02</span>
-          <h3>Open your mailbox</h3>
-          <p>Choose an envelope and discover a fortune from someone else.</p>
-        </article>
-
-        <article class="step">
-          <span class="step-number">03</span>
-          <h3>Pass on a little kindness</h3>
-          <p>Save your favourite fortunes or send a small thank-you.</p>
-        </article>
-      </div>
     </section>
+
+    <section class="about-section" id="about">
+      <p class="eyebrow">A LITTLE ABOUT US</p>
+      <h2>Fortunes are better when shared.</h2>
+      <p>
+        Write a little something for someone, send it out into
+        the world, and discover a surprise waiting in your mailbox.
+      </p>
+    </section>
+
   </main>
 
-  <dialog id="welcomeDialog" class="welcome-dialog">
-    <button class="close-dialog" id="closeDialog" aria-label="Close">×</button>
-    <p class="eyebrow">WELCOME, NEIGHBOUR</p>
-    <h2>The door is almost ready.</h2>
-    <p>We're still getting the porch ready. Account sign-in will be here soon!</p>
-    <button class="button button-primary" id="gotIt">Got it</button>
+  <footer>
+    Made with a little kindness. © Porchune
+  </footer>
+
+  <dialog id="noticeDialog" class="notice-dialog">
+    <button type="button" class="close-dialog" data-close aria-label="Close">×</button>
+    <p class="eyebrow">PORCHUNE</p>
+    <h2 id="dialogTitle">Welcome, neighbour</h2>
+    <p id="dialogMessage"></p>
+    <button type="button" class="enter-button" data-close>Got it</button>
+  </dialog>
+
+  <dialog id="signupDialog" class="notice-dialog">
+    <button type="button" class="close-dialog" data-close aria-label="Close">×</button>
+    <p class="eyebrow">A NEW NEIGHBOUR</p>
+    <h2>Make yourself at home.</h2>
+    <p>Account creation is coming soon. We'll be ready to welcome you!</p>
+    <button type="button" class="enter-button" data-close>Sounds lovely</button>
   </dialog>
 
 </body>
