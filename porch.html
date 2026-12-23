@@ -1,0 +1,257 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Porchune - Your Home</title>
+
+  <style>
+    :root {
+      --cream: #F3EFE6;
+      --charcoal: #292929;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      margin: 0;
+    }
+
+    body {
+      background: var(--cream);
+      color: var(--charcoal);
+      font-family: Arial, sans-serif;
+      overflow: hidden;
+    }
+
+    .home-screen {
+      width: 100%;
+      height: 100vh;
+      height: 100svh;
+      max-width: 900px;
+      margin: 0 auto;
+      padding: clamp(10px, 2vh, 20px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: clamp(8px, 1.5vh, 16px);
+    }
+
+    .page-header {
+      text-align: center;
+      flex-shrink: 0;
+    }
+
+    .page-header h1 {
+      margin: 0;
+      font-size: clamp(25px, 4vh, 36px);
+      letter-spacing: -1px;
+    }
+
+    .page-header p {
+      margin: 3px 0 0;
+      font-size: clamp(8px, 1.2vh, 11px);
+      letter-spacing: 1.5px;
+    }
+
+    .house-frame {
+      flex: 1 1 0;
+      min-height: 0;
+      width: 100%;
+      max-height: 46vh;
+      background: #E8E1D5;
+      border: 2px solid var(--charcoal);
+      border-radius: 3px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    .house-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .home-navigation {
+      flex: 0 0 34%;
+      width: 100%;
+      max-height: 300px;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: 1fr 1fr;
+      gap: clamp(8px, 1.5vh, 14px);
+    }
+
+    .nav-button {
+      background: var(--charcoal);
+      color: var(--cream);
+      border: 2px solid var(--charcoal);
+      border-radius: 3px;
+      font-size: clamp(14px, 2vh, 19px);
+      font-weight: bold;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 7px;
+      cursor: pointer;
+      transition: background 0.15s, transform 0.15s;
+    }
+
+    .nav-icon {
+      font-size: clamp(25px, 4vh, 38px);
+      line-height: 1;
+    }
+
+    .nav-button:hover {
+      background: #454545;
+    }
+
+    .nav-button:active {
+      transform: translateY(3px);
+    }
+
+    .nav-button:focus-visible,
+    .close-button:focus-visible {
+      outline: 3px dashed var(--charcoal);
+      outline-offset: 4px;
+    }
+
+    dialog {
+      width: min(85%, 340px);
+      border: 2px solid var(--charcoal);
+      border-radius: 3px;
+      background: var(--cream);
+      color: var(--charcoal);
+      padding: 24px;
+      text-align: center;
+      font-size: 16px;
+    }
+
+    dialog::backdrop {
+      background: rgba(41, 41, 41, 0.55);
+    }
+
+    .close-button {
+      background: var(--charcoal);
+      color: var(--cream);
+      border: none;
+      padding: 12px 24px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    @media (max-height: 600px) {
+      .home-screen {
+        gap: 6px;
+        padding: 8px;
+      }
+
+      .home-navigation {
+        flex-basis: 35%;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <main class="home-screen">
+
+    <header class="page-header">
+      <h1>porchune.</h1>
+      <p>THERE'S SOMETHING WAITING FOR YOU.</p>
+    </header>
+
+    <section class="house-frame">
+      <img
+        src="porchune-house.png"
+        alt="A cosy pixel-art Porchune cottage with a front porch and mailbox"
+      >
+    </section>
+
+    <nav class="home-navigation" aria-label="Main navigation">
+
+      <button class="nav-button" data-section="Write">
+        <span class="nav-icon">✏️</span>
+        <span>Write</span>
+      </button>
+
+      <button class="nav-button" data-section="Mailbox">
+        <span class="nav-icon">✉️</span>
+        <span>Mailbox</span>
+      </button>
+
+      <button class="nav-button" data-section="Keepsakes">
+        <span class="nav-icon">📖</span>
+        <span>Keepsakes</span>
+      </button>
+
+      <button class="nav-button" data-section="Neighbourhood">
+        <span class="nav-icon">🏘️</span>
+        <span>Neighbourhood</span>
+      </button>
+
+    </nav>
+
+    <dialog id="comingSoonDialog">
+      <p id="dialogMessage"></p>
+      <button id="closeDialog" class="close-button">Close</button>
+    </dialog>
+
+  </main>
+
+  <script>
+    const navigationButtons =
+      document.querySelectorAll(".nav-button");
+
+    const dialog =
+      document.getElementById("comingSoonDialog");
+
+    const dialogMessage =
+      document.getElementById("dialogMessage");
+
+    const closeButton =
+      document.getElementById("closeDialog");
+
+    navigationButtons.forEach((button) => {
+      button.addEventListener("click", () => {
+        const section = button.dataset.section;
+
+        dialogMessage.textContent =
+          `${section} will be available here soon.`;
+
+        dialog.showModal();
+      });
+    });
+
+    closeButton.addEventListener("click", () => {
+      dialog.close();
+    });
+
+    dialog.addEventListener("click", (event) => {
+      if (event.target === dialog) {
+        dialog.close();
+      }
+    });
+  </script>
+
+</body>
+</html>
